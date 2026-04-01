@@ -1,5 +1,6 @@
 #include <Arduino.h>
  int led=4;
+ int state=0;
 void setup() {
   // put your setup code here, to run once:
   pinMode(led,OUTPUT);
@@ -7,9 +8,8 @@ void setup() {
 }
 void loop() {
   // put your main code here, to run repeatedly:
-  digitalWrite(led,1);
-  delay(2000);
-  digitalWrite(led,0);
+  state=!state;
+  digitalWrite(led,state);
   delay(2000);
 }
 /*#include<Arduino.h>//ca c'est pour les framework arduino
